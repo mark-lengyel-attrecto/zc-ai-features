@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Run Playground",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Build Playground",
+      "program": "${workspaceFolder}/ZC.AI.Playground/bin/Debug/net9.0/ZC.AI.Playground.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/ZC.AI.Playground",
+      "console": "integratedTerminal"
+    }
+  ]
+}
