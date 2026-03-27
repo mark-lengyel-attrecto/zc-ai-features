@@ -31,6 +31,7 @@ Flow per request:
 - The LLM never decides which API endpoints to call. It only classifies intent from a fixed enum (`ChatIntent`).
 - All api-football results are formatted as plain text before being passed to the LLM — never raw JSON.
 - Cache is in-memory (`IMemoryCache`). TTLs are configured per intent type in `AiOptions`.
+- `FootballApiClient` in the Playground is **not** the backend's implementation — it is Playground-only and uses api-football v3 directly (`https://v3.football.api-sports.io`). The api-football free tier restricts access to certain seasons and endpoints (e.g. `last=N` on fixtures is paid). Knockout round fixtures must be fetched by `round` name (`Final`, `Semi-finals`, `Quarter-finals`) rather than by recency.
 
 ## Running the Playground
 
@@ -39,8 +40,20 @@ Flow per request:
 dotnet run --project ZC.AI.Playground
 ```
 
-The Playground uses `StubFootballApiClient` (hardcoded data) so no api-football key is needed.
+The Playground switches between two `IFootballApiClient` implementations at startup:
+- **No `FootballApiKey`** → `StubFootballApiClient` (hardcoded/file-based data, no API key needed)
+- **`FootballApiKey` present** → `FootballApiClient` (live api-football v3 calls)
+
+Set keys in `ZC.AI.Playground/appsettings.local.json` (gitignored):
+```json
+{
+  "FootballApiKey": "...",
+  "AI": { "ApiKey": "...", "Season": 2022 }
+}
+```
+
 Replace stub data in `ZC.AI.Playground/StubData/` with real fixture files as the tournament progresses.
+Stub files: `top_scorers.txt`, `standings.txt`, `match_results.txt`, `schedule.txt`, `final.txt`, `semi_finals.txt`, `quarter_finals.txt`.
 
 ## Running Tests
 
@@ -68,7 +81,8 @@ Tests use `FakeLlmClient` and `FakeFootballContextService` — no network calls,
 ## Configuration
 
 All options live under the `"AI"` key in `appsettings.json`. See `AiOptions.cs` for the full schema.
-**Never commit API keys.** Use environment variables or user secrets.
+The `FootballApiKey` lives at the root (not under `"AI"`).
+**Never commit API keys.** Use `appsettings.local.json` (gitignored) or environment variables.
 
 ## Planned Features (not yet implemented)
 

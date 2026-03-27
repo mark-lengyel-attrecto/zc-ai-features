@@ -1,5 +1,7 @@
 using System.Text;
+using Microsoft.Extensions.Options;
 using ZC.AI.Chat.Models;
+using ZC.AI.Options;
 
 namespace ZC.AI.Chat;
 
@@ -7,9 +9,9 @@ public class PromptBuilder
 {
     private readonly string _systemPrompt;
 
-    public PromptBuilder()
+    public PromptBuilder(IOptions<AiOptions> options)
     {
-        _systemPrompt = LoadSystemPrompt();
+        _systemPrompt = LoadSystemPrompt(options.Value.Season);
     }
 
     public string Build(string context, List<ChatMessage> history, string userMessage)
@@ -45,14 +47,15 @@ public class PromptBuilder
         return sb.ToString();
     }
 
-    private static string LoadSystemPrompt()
+    private static string LoadSystemPrompt(int season)
     {
         var path = Path.Combine(AppContext.BaseDirectory, "Prompts", "chat_assistant.txt");
-        return File.Exists(path) ? File.ReadAllText(path) : FallbackPrompt;
+        var template = File.Exists(path) ? File.ReadAllText(path) : FallbackPrompt;
+        return template.Replace("{season}", season.ToString());
     }
 
     private const string FallbackPrompt = """
-        You are a helpful assistant for the 2026 FIFA World Championship betting app.
+        You are a helpful assistant for the {season} FIFA World Championship betting app.
         Answer questions using ONLY the tournament data provided. Be concise and friendly.
         If the data needed to answer is not provided, say so clearly — never invent statistics.
         """;

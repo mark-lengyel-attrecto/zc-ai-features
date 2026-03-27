@@ -52,6 +52,15 @@ public class StubFootballApiClient : IFootballApiClient
     public Task<string> GetGroupStandingsAsync(int season, int leagueId, string group, CancellationToken ct = default)
         => GetStandingsAsync(season, leagueId, ct);
 
+    public Task<string> GetFinalAsync(int season, int leagueId, CancellationToken ct = default)
+        => ReadOrDefault("final.txt", "[Stub] Final: TBD");
+
+    public Task<string> GetSemiFinalsAsync(int season, int leagueId, CancellationToken ct = default)
+        => ReadOrDefault("semi_finals.txt", "[Stub] Semi-finals: TBD");
+
+    public Task<string> GetQuarterFinalsAsync(int season, int leagueId, CancellationToken ct = default)
+        => ReadOrDefault("quarter_finals.txt", "[Stub] Quarter-finals: TBD");
+
     private Task<string> ReadOrDefault(string fileName, string fallback)
     {
         var path = Path.Combine(_dataPath, fileName);

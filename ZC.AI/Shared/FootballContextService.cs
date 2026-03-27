@@ -50,6 +50,21 @@ public class FootballContextService : IFootballContextService
             () => _apiClient.GetUpcomingFixturesAsync(_options.Season, _options.LeagueId, ct),
             TimeSpan.FromMinutes(_options.Cache.ScheduleTtlMinutes)),
 
+        ChatIntent.TournamentFinal => GetCachedAsync(
+            "final",
+            () => _apiClient.GetFinalAsync(_options.Season, _options.LeagueId, ct),
+            TimeSpan.FromMinutes(_options.Cache.MatchResultsTtlMinutes)),
+
+        ChatIntent.SemiFinals => GetCachedAsync(
+            "semi_finals",
+            () => _apiClient.GetSemiFinalsAsync(_options.Season, _options.LeagueId, ct),
+            TimeSpan.FromMinutes(_options.Cache.MatchResultsTtlMinutes)),
+
+        ChatIntent.QuarterFinals => GetCachedAsync(
+            "quarter_finals",
+            () => _apiClient.GetQuarterFinalsAsync(_options.Season, _options.LeagueId, ct),
+            TimeSpan.FromMinutes(_options.Cache.MatchResultsTtlMinutes)),
+
         // TeamForm and PlayerStats require entity extraction (team/player name → ID).
         // These will be extended once natural language entity resolution is added.
         ChatIntent.TeamForm or ChatIntent.PlayerStats => Task.FromResult(string.Empty),

@@ -8,5 +8,8 @@ public enum ChatIntent
     MatchResults,
     PlayerStats,
     Schedule,
-    GroupStandings
+    GroupStandings,
+    TournamentFinal,
+    SemiFinals,
+    QuarterFinals
 }

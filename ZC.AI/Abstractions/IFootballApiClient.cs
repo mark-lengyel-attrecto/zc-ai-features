@@ -13,4 +13,7 @@ public interface IFootballApiClient
     Task<string> GetMatchResultsAsync(int season, int leagueId, CancellationToken ct = default);
     Task<string> GetUpcomingFixturesAsync(int season, int leagueId, CancellationToken ct = default);
     Task<string> GetGroupStandingsAsync(int season, int leagueId, string group, CancellationToken ct = default);
+    Task<string> GetFinalAsync(int season, int leagueId, CancellationToken ct = default);
+    Task<string> GetSemiFinalsAsync(int season, int leagueId, CancellationToken ct = default);
+    Task<string> GetQuarterFinalsAsync(int season, int leagueId, CancellationToken ct = default);
 }
