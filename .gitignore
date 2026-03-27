@@ -1,0 +1,24 @@
+# Build outputs
+bin/
+obj/
+
+# User-specific files
+*.user
+*.suo
+.vs/
+
+# Rider
+.idea/
+
+# NuGet
+*.nupkg
+.nuget/
+
+# Secrets — never commit API keys
+appsettings.local.json
+appsettings.*.local.json
+secrets.json
+
+# OS
+.DS_Store
+Thumbs.db
